@@ -1,0 +1,9 @@
+# Fichiers temporaires et captures
+*.png
+*.log
+ui.xml
+scratch/
+
+# Secrets et environnement
+.env
+.env.*

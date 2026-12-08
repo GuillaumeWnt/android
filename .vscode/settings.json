@@ -1,0 +1,32 @@
+{
+    "python.analysis.extraPaths": [
+        "c:\\Users\\guill\\.vscode\\extensions\\rcautomsolutions.automationview-0.14.9-win32-x64\\python\\Lib\\site-packages"
+    ],
+    "files.exclude": {
+        "**/.git": false,
+        "**/.svn": false,
+        "**/.hg": false,
+        "**/.jj": false,
+        "**/.DS_Store": false,
+        "**/Thumbs.db": false,
+        "**/.agents": false,
+        "**/.gemini": false,
+        "**/.github": false,
+        "**/.venv": false,
+        "**/.vscode": false,
+        "**/.aiexclude": false,
+        "**/.geminiignore": false,
+        "**/.gitignore": false,
+        "**/AGENTS.md": false,
+        "**/pyproject.toml": false,
+        "**/uv.lock": false,
+        "**/.python-version": false,
+        "**/__pycache__": false,
+        "**/*.env": false,
+        "**/*.env.example": false,
+        "**/*requirements*.txt": false,
+        "**/*.ruff_cache": false,
+        "**/*.editorconfig": false,
+        "**/*.gitattributes": false
+    }
+}
