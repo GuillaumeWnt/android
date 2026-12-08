@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T17:38:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="page-overview" name="1. Vue d'ensemble">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-1" value="android-workspace — Cliquez sur un bloc pour explorer son contenu" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="700" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="root-box" value="📁 android-workspace/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="100" width="240" height="60" as="geometry" />
+        </mxCell>
+        <UserObject label="⚙️ .github/workflows/build.yml&#xa;(CI/CD Android &amp; iOS)&#xa;👉 Cliquer pour ouvrir" link="data:page/id,page-gha" id="node-gha">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;cursor=pointer;" vertex="1" parent="1">
+            <mxGeometry x="100" y="250" width="250" height="90" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="📱 mini_flutter_app/&#xa;(App Multiplateforme Flutter)&#xa;👉 Cliquer pour ouvrir" link="data:page/id,page-flutter" id="node-flutter">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;cursor=pointer;" vertex="1" parent="1">
+            <mxGeometry x="425" y="250" width="250" height="90" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🤖 MiniTestApp/&#xa;(App Native Android Kotlin)&#xa;👉 Cliquer pour ouvrir" link="data:page/id,page-native" id="node-native">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;fontStyle=1;cursor=pointer;" vertex="1" parent="1">
+            <mxGeometry x="750" y="250" width="250" height="90" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="e1" edge="1" parent="1" source="root-box" target="node-gha" style="edgeStyle=orthogonalEdgeStyle;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="root-box" target="node-flutter" style="edgeStyle=orthogonalEdgeStyle;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="root-box" target="node-native" style="edgeStyle=orthogonalEdgeStyle;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-gha" name="2. GitHub Actions">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="⬅️ Retour Vue d'ensemble" link="data:page/id,page-overview" id="back-1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="30" width="180" height="40" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="gha-title" value="Workflow : .github/workflows/build.yml" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="30" width="500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gha-trigger" value="Déclencheur (on:)&#xa;push (main/master) | pull_request | workflow_dispatch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="100" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="job-android" value="Job: build-android (ubuntu-latest)&#xa;1. checkout + setup-java (17) + flutter-action&#xa;2. flutter pub get&#xa;3. flutter build apk --release&#xa;4. upload-artifact: app-release-apk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="120" y="230" width="380" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="job-ios" value="Job: build-ios (macos-latest)&#xa;1. checkout + flutter-action&#xa;2. flutter pub get&#xa;3. flutter build ios --release --no-codesign&#xa;4. zip Runner.app -&gt; Runner-unsigned.ipa&#xa;5. upload-artifact: app-ios-unsigned-ipa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="230" width="380" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ge1" edge="1" parent="1" source="gha-trigger" target="job-android" style="edgeStyle=orthogonalEdgeStyle;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ge2" edge="1" parent="1" source="gha-trigger" target="job-ios" style="edgeStyle=orthogonalEdgeStyle;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-flutter" name="3. mini_flutter_app">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="⬅️ Retour Vue d'ensemble" link="data:page/id,page-overview" id="back-2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="30" width="180" height="40" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="fl-title" value="Structure de mini_flutter_app/" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="30" width="500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fl-main" value="📄 lib/main.dart&#xa;• main() -&gt; runApp(MyApp())&#xa;• MyApp (MaterialApp + thème)&#xa;• MyHomePage (StatefulWidget)&#xa;• _MyHomePageState (_counter, _incrementCounter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="130" width="380" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="fl-pub" value="📄 pubspec.yaml&#xa;Dépendances Dart/Flutter (cupertino_icons, sdk: flutter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="550" y="130" width="380" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fl-and" value="📁 android/&#xa;app/build.gradle.kts + res/mipmap-*/ic_launcher.png" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="320" width="380" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fl-ios" value="📁 ios/&#xa;Runner.xcodeproj + Assets.xcassets + Info.plist" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="550" y="320" width="380" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page-native" name="4. MiniTestApp">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="⬅️ Retour Vue d'ensemble" link="data:page/id,page-overview" id="back-3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="30" width="180" height="40" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nat-title" value="Structure de MiniTestApp/ (Android Natif)" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="30" width="500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="nat-gradle" value="📄 app/build.gradle.kts&#xa;compileSdk = 36, targetSdk = 35, minSdk = 24&#xa;Jetpack Compose activé" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="120" y="140" width="380" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="nat-main" value="📄 MainActivity.kt&#xa;Point d'entrée Android (ComponentActivity + setContent Compose)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="580" y="140" width="380" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
