@@ -1,5 +1,7 @@
 # Fichiers temporaires et captures
 *.png
+!**/res/**/*.png
+!**/Assets.xcassets/**/*.png
 *.log
 ui.xml
 scratch/
